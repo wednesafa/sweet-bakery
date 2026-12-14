@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Bakery - Freshly Baked with Love</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="#home" class="logo">Sweet<span>Bakery.</span></a>
+
+    <nav>
+        <a href="#home">Beranda</a>
+        <a href="#products">Menu</a>
+        <a href="#about">Tentang Kami</a>
+    </nav>
+
+    <button class="cart-button" onclick="openCart()">
+        🛒 Keranjang <span id="cart-count">0</span>
+    </button>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="eyebrow">FRESHLY BAKED EVERY DAY</p>
+        <h1>Freshly Baked,<br><span>Made with Love.</span></h1>
+        <p class="hero-description">
+            Nikmati roti dan kue pilihan yang dibuat fresh setiap hari
+            dengan bahan berkualitas untuk menemani hari istimewamu.
+        </p>
+        <a href="#products" class="primary-button">Jelajahi Menu →</a>
+    </div>
+
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=900"
+             alt="Fresh bakery bread">
+    </div>
+</section>
+
+<section class="benefits">
+    <div>🥐 <span>Freshly Baked</span></div>
+    <div>❤️ <span>Made with Love</span></div>
+    <div>🍞 <span>Quality Ingredients</span></div>
+</section>
+
+<section class="products-section" id="products">
+    <div class="section-heading">
+        <p class="eyebrow">OUR DELICIOUS MENU</p>
+        <h2>Temukan Favoritmu</h2>
+        <p>Pilihan roti dan kue lezat untuk setiap momen.</p>
+    </div>
+
+    <div class="category-filter">
+        <button class="filter-btn active" onclick="filterProducts('Semua', this)">Semua</button>
+        <button class="filter-btn" onclick="filterProducts('Roti', this)">Roti</button>
+        <button class="filter-btn" onclick="filterProducts('Kue', this)">Kue</button>
+        <button class="filter-btn" onclick="filterProducts('Pastry', this)">Pastry</button>
+    </div>
+
+    <div class="product-grid" id="product-list">
+        <p class="loading">Memuat produk...</p>
+    </div>
+</section>
+
+<section class="about-section" id="about">
+    <div>
+        <p class="eyebrow">A LITTLE ABOUT US</p>
+        <h2>Setiap Gigitan,<br><span>Penuh Kebahagiaan.</span></h2>
+    </div>
+    <p>
+        Sweet Bakery hadir untuk memberikan pengalaman menikmati roti
+        dan kue yang lezat. Kami percaya bahwa kebahagiaan sederhana
+        bisa dimulai dari sesuatu yang manis.
+    </p>
+</section>
+
+<footer>
+    <a href="#home" class="logo">Sweet<span>Bakery.</span></a>
+    <p>Freshly baked with love. © 2026 Sweet Bakery.</p>
+</footer>
+
+<!-- MODAL KERANJANG -->
+<div class="modal" id="cart-modal">
+    <div class="modal-content">
+        <button class="close-button" onclick="closeCart()">×</button>
+        <h2>Keranjang Belanja 🛒</h2>
+
+        <div id="cart-items"></div>
+
+        <div class="cart-total">
+            <span>Total</span>
+            <strong id="cart-total">Rp0</strong>
+        </div>
+
+        <button class="primary-button checkout-button" onclick="checkout()">
+            Lanjut Checkout
+        </button>
+    </div>
+</div>
+
+<!-- MODAL CHECKOUT -->
+<div class="modal" id="checkout-modal">
+    <div class="modal-content checkout-content">
+        <button class="close-button" onclick="closeCheckout()">×</button>
+
+        <p class="eyebrow">SWEET BAKERY</p>
+        <h2>Checkout Pesanan</h2>
+
+        <div class="checkout-form">
+            <label for="customer-select">Nama Pelanggan</label>
+            <select id="customer-select" onchange="showCustomerAddress()">
+                <option value="">Memuat pelanggan...</option>
+            </select>
+
+            <label>Alamat Pelanggan</label>
+            <div id="customer-address" class="address-box">
+                Pilih pelanggan terlebih dahulu.
+            </div>
+
+            <h3>Ringkasan Pesanan</h3>
+            <div id="checkout-items"></div>
+
+            <div class="cart-total">
+                <span>Total Pembayaran</span>
+                <strong id="checkout-total">Rp0</strong>
+            </div>
+
+            <button class="primary-button checkout-button"
+                    id="confirm-order-button"
+                    onclick="placeOrder()">
+                Buat Pesanan
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL PESANAN BERHASIL -->
+<div class="modal" id="success-modal">
+    <div class="modal-content success-content">
+        <div class="success-sticker">🎉</div>
+
+        <p class="eyebrow">SWEET BAKERY</p>
+        <h2>Pesanan Berhasil!</h2>
+        <p class="success-message">
+            Terima kasih sudah berbelanja di Sweet Bakery.
+            Pesananmu berhasil kami terima.
+        </p>
+
+        <div class="receipt">
+            <div class="receipt-brand">Sweet<span>Bakery.</span></div>
+            <p class="receipt-subtitle">BUKTI PEMESANAN</p>
+            <div class="receipt-line"></div>
+
+            <div class="receipt-row">
+                <span>Nama pelanggan</span>
+                <strong id="success-customer">-</strong>
+            </div>
+
+            <div class="receipt-row">
+                <span>Tanggal</span>
+                <strong id="success-date">-</strong>
+            </div>
+
+            <div class="receipt-line"></div>
+            <div id="success-items"></div>
+            <div class="receipt-line"></div>
+
+            <div class="receipt-total">
+                <span>Total Pembayaran</span>
+                <strong id="success-total">Rp0</strong>
+            </div>
+        </div>
+
+        <button class="primary-button success-close-button"
+                onclick="closeSuccess()">
+            Kembali ke Beranda
+        </button>
+    </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

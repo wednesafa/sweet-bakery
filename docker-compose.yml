@@ -1,0 +1,60 @@
+
+services:
+  shard1:
+    image: mysql:8.4
+    container_name: bakery-shard1
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: bakery_root_2026
+      MYSQL_DATABASE: sweet_bakery
+    ports:
+      - "3307:3306"
+    volumes:
+      - shard1_data:/var/lib/mysql
+      - ./database/init/shard1:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pbakery_root_2026"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  shard2:
+    image: mysql:8.4
+    container_name: bakery-shard2
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: bakery_root_2026
+      MYSQL_DATABASE: sweet_bakery
+    ports:
+      - "3308:3306"
+    volumes:
+      - shard2_data:/var/lib/mysql
+      - ./database/init/shard2:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pbakery_root_2026"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  shard3:
+    image: mysql:8.4
+    container_name: bakery-shard3
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: bakery_root_2026
+      MYSQL_DATABASE: sweet_bakery
+    ports:
+      - "3309:3306"
+    volumes:
+      - shard3_data:/var/lib/mysql
+      - ./database/init/shard3:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pbakery_root_2026"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  shard1_data:
+  shard2_data:
+  shard3_data:
